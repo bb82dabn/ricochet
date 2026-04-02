@@ -1,0 +1,77 @@
+# ricochet
+
+Physics-based drum playground where bouncing balls make beats.
+
+Throw glowing balls around a dark canvas and watch them generate rhythms. Balls obey gravity, friction, and elastic collision physics. When they hit walls, each other, or user-placed trigger zones, they produce synthesized drum sounds quantized to a 16th-note grid -- turning chaos into music. All sounds are generated in real time from oscillators and noise buffers with zero audio samples.
+
+## Table of Contents
+
+- [Install](#install)
+- [Usage](#usage)
+- [How to Play](#how-to-play)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Install
+
+Requires [Node.js](https://nodejs.org/) (v16 or later).
+
+```bash
+git clone https://github.com/bb82dabn/ricochet.git
+cd ricochet
+npm install
+```
+
+## Usage
+
+```bash
+npm start
+```
+
+Open [http://localhost:5963](http://localhost:5963) in a modern browser.
+
+The port can be changed with the `PORT` environment variable:
+
+```bash
+PORT=3000 npm start
+```
+
+## How to Play
+
+1. **Throw balls** -- click and drag to slingshot a ball; release velocity sets the launch speed
+2. **Place trigger zones** -- switch to Zone mode and drag to create rectangular regions that play a drum sound when a ball passes through
+3. **Right-click** to remove balls or zones
+4. **Adjust physics** -- use the gravity, bounce, and friction sliders to change ball behavior
+5. **Change sounds** -- pick from kick, snare, hi-hat, clap, tom, or rimshot for new zones
+6. **Randomize** -- one click generates a random arrangement of zones and balls for instant generative rhythms
+7. **Set the tempo** -- BPM slider (60--200) controls the quantization grid
+
+## Features
+
+- **Tempo-quantized collisions**: sounds snap to a 16th-note grid at the current BPM
+- **6 synthesized drum sounds**: kick, snare, hi-hat, clap, tom, rimshot -- velocity-sensitive
+- **Full physics simulation**: gravity, friction, elastic bounce, wall and ball-to-ball collisions
+- **Trigger zones**: place rectangular regions that fire a specific sound on ball contact
+- **Psychedelic visuals**: glowing radial-gradient balls, fading trail particles, expanding ripple rings on impact, slow global hue rotation, beat-synced background pulse
+- **Real-time controls**: BPM, gravity, bounce, friction, sound type, interaction mode
+- **Touch support**: works on mobile and tablet
+- **Randomize button**: instant generative drum patterns
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Server | Node.js, Express |
+| Client | Vanilla JavaScript (no framework, no bundler) |
+| Audio | Web Audio API (synthesized, no samples) |
+| Visuals | Canvas 2D with composite blending |
+
+## Contributing
+
+This is a personal project. Not accepting contributions at this time.
+
+## License
+
+[MIT](https://opensource.org/licenses/MIT) &copy; Brian Bouchard
