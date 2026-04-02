@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Ricochet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- HUD Overlay -->
+  <div id="hud">
+    <div id="hud-top">
+      <h1 id="logo">RICOCHET</h1>
+      <div id="transport">
+        <button type="button" id="btn-play" title="Play/Pause">&#9654;</button>
+        <span id="bpm-display">120 BPM</span>
+        <input id="bpm-slider" type="range" min="60" max="200" value="120" step="1">
+        <span id="beat-indicator"></span>
+      </div>
+    </div>
+
+    <div id="hud-right">
+      <div class="control-group">
+        <label>Gravity</label>
+        <input id="gravity-slider" type="range" min="0" max="100" value="50" step="1">
+      </div>
+      <div class="control-group">
+        <label>Bounce</label>
+        <input id="bounce-slider" type="range" min="10" max="100" value="80" step="1">
+      </div>
+      <div class="control-group">
+        <label>Friction</label>
+        <input id="friction-slider" type="range" min="0" max="100" value="5" step="1">
+      </div>
+      <hr>
+      <div class="control-group">
+        <label>Sound</label>
+        <select id="sound-select">
+          <option value="kick">Kick</option>
+          <option value="snare">Snare</option>
+          <option value="hihat">Hi-Hat</option>
+          <option value="clap">Clap</option>
+          <option value="tom">Tom</option>
+          <option value="rim">Rimshot</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Mode</label>
+        <select id="mode-select">
+          <option value="throw">Throw Ball</option>
+          <option value="zone">Place Zone</option>
+        </select>
+      </div>
+      <hr>
+      <button type="button" id="btn-clear" class="btn-action">Clear All</button>
+      <button type="button" id="btn-randomize" class="btn-action">Randomize</button>
+    </div>
+
+    <div id="hud-bottom">
+      <span id="ball-count">Balls: 0</span>
+      <span id="zone-count">Zones: 0</span>
+      <span id="hint">Click &amp; drag to throw. Right-click to remove.</span>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

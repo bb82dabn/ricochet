@@ -1,0 +1,15 @@
+{
+  "name": "ricochet",
+  "version": "1.0.0",
+  "description": "Ricochet — A physics-based drum playground",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "author": "Brian Bouchard",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
