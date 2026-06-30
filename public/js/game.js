@@ -3,6 +3,7 @@
 ;(function () {
   const canvas = document.getElementById('canvas')
   const DT = 1  // fixed timestep multiplier
+  const SETTINGS_STORAGE_KEY = 'ricochet.settings.v1'
 
   // --- Init subsystems ---
   Visuals.init(canvas)
@@ -42,6 +43,9 @@
   const gravitySlider = document.getElementById('gravity-slider')
   const bounceSlider = document.getElementById('bounce-slider')
   const frictionSlider = document.getElementById('friction-slider')
+  const gravityValue = document.getElementById('gravity-value')
+  const bounceValue = document.getElementById('bounce-value')
+  const frictionValue = document.getElementById('friction-value')
   const soundSelect = document.getElementById('sound-select')
   const modeSelect = document.getElementById('mode-select')
   const btnPlay = document.getElementById('btn-play')
@@ -49,30 +53,109 @@
   const btnRandomize = document.getElementById('btn-randomize')
   const ballCountEl = document.getElementById('ball-count')
   const zoneCountEl = document.getElementById('zone-count')
+  const hintEl = document.getElementById('hint')
+
+  function clampNumber(value, min, max, fallback) {
+    const num = Number(value)
+    if (!Number.isFinite(num)) return fallback
+    return Math.max(min, Math.min(max, num))
+  }
+
+  function persistSettings() {
+    try {
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+        version: 1,
+        bpm: parseInt(bpmSlider.value),
+        gravity: parseInt(gravitySlider.value),
+        bounce: parseInt(bounceSlider.value),
+        friction: parseInt(frictionSlider.value),
+        sound: soundSelect.value,
+        mode: modeSelect.value
+      }))
+    } catch (err) {
+      console.warn('Failed to persist settings:', err)
+    }
+  }
+
+  function loadPersistedSettings() {
+    try {
+      const raw = localStorage.getItem(SETTINGS_STORAGE_KEY)
+      if (!raw) return
+      const parsed = JSON.parse(raw)
+
+      bpmSlider.value = clampNumber(parsed.bpm, 60, 200, parseInt(bpmSlider.value))
+      gravitySlider.value = clampNumber(parsed.gravity, 0, 100, parseInt(gravitySlider.value))
+      bounceSlider.value = clampNumber(parsed.bounce, 10, 100, parseInt(bounceSlider.value))
+      frictionSlider.value = clampNumber(parsed.friction, 0, 100, parseInt(frictionSlider.value))
+
+      if (typeof parsed.sound === 'string' && Array.from(soundSelect.options).some(opt => opt.value === parsed.sound)) {
+        soundSelect.value = parsed.sound
+      }
+      if (typeof parsed.mode === 'string' && Array.from(modeSelect.options).some(opt => opt.value === parsed.mode)) {
+        modeSelect.value = parsed.mode
+      }
+    } catch (err) {
+      console.warn('Failed to load settings:', err)
+      localStorage.removeItem(SETTINGS_STORAGE_KEY)
+    }
+  }
+
+  function updateControlReadouts() {
+    bpmDisplay.textContent = bpmSlider.value + ' BPM'
+    gravityValue.textContent = gravitySlider.value + '%'
+    bounceValue.textContent = bounceSlider.value + '%'
+    frictionValue.textContent = frictionSlider.value + '%'
+    hintEl.textContent = modeSelect.value === 'zone'
+      ? 'Drag to place a trigger zone. Right-click removes objects.'
+      : 'Click and drag to throw. Right-click removes objects.'
+  }
+
+  function applyControls() {
+    Clock.setBPM(parseInt(bpmSlider.value))
+    Physics.setGravity(parseInt(gravitySlider.value) / 100)
+    Physics.setBounce(parseInt(bounceSlider.value) / 100)
+    Physics.setFriction(1 - parseInt(frictionSlider.value) / 1000)
+    Input.setSound(soundSelect.value)
+    Input.setMode(modeSelect.value)
+    updateControlReadouts()
+  }
+
+  loadPersistedSettings()
+  applyControls()
 
   bpmSlider.addEventListener('input', () => {
     Clock.setBPM(parseInt(bpmSlider.value))
-    bpmDisplay.textContent = bpmSlider.value + ' BPM'
+    updateControlReadouts()
+    persistSettings()
   })
 
   gravitySlider.addEventListener('input', () => {
     Physics.setGravity(parseInt(gravitySlider.value) / 100)
+    updateControlReadouts()
+    persistSettings()
   })
 
   bounceSlider.addEventListener('input', () => {
     Physics.setBounce(parseInt(bounceSlider.value) / 100)
+    updateControlReadouts()
+    persistSettings()
   })
 
   frictionSlider.addEventListener('input', () => {
     Physics.setFriction(1 - parseInt(frictionSlider.value) / 1000)
+    updateControlReadouts()
+    persistSettings()
   })
 
   soundSelect.addEventListener('change', () => {
     Input.setSound(soundSelect.value)
+    persistSettings()
   })
 
   modeSelect.addEventListener('change', () => {
     Input.setMode(modeSelect.value)
+    updateControlReadouts()
+    persistSettings()
   })
 
   btnPlay.addEventListener('click', () => {
@@ -95,8 +178,8 @@
     for (let i = 0; i < numZones; i++) {
       const zw = 40 + Math.random() * 80
       const zh = 40 + Math.random() * 80
-      const zx = Math.random() * (W - zw - 200) + 50  // avoid HUD
-      const zy = Math.random() * (H - zh - 100) + 80
+      const zx = Math.random() * Math.max(1, W - zw - 100) + 50
+      const zy = Math.random() * Math.max(1, H - zh - 220) + 80  // avoid bottom HUD
       const sound = sounds[Math.floor(Math.random() * sounds.length)]
       Physics.addZone(zx, zy, zw, zh, sound)
     }
@@ -104,7 +187,7 @@
     // Add 5-10 random balls
     const numBalls = 5 + Math.floor(Math.random() * 6)
     for (let i = 0; i < numBalls; i++) {
-      const bx = Math.random() * (W - 200) + 50
+      const bx = Math.random() * Math.max(1, W - 100) + 50
       const by = Math.random() * (H * 0.4) + 80
       const bvx = (Math.random() - 0.5) * 12
       const bvy = (Math.random() - 0.5) * 8

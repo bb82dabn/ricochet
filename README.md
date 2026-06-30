@@ -2,13 +2,14 @@
 
 Physics-based drum playground where bouncing balls make beats.
 
-Throw glowing balls around a dark canvas and watch them generate rhythms. Balls obey gravity, friction, and elastic collision physics. When they hit walls, each other, or user-placed trigger zones, they produce synthesized drum sounds quantized to a 16th-note grid -- turning chaos into music. All sounds are generated in real time from oscillators and noise buffers with zero audio samples.
+Throw glowing balls around a dark canvas and watch them generate rhythms through a compact neon instrument HUD. Balls obey gravity, friction, and elastic collision physics. When they hit walls, each other, or user-placed trigger zones, they produce synthesized drum sounds quantized to a 16th-note grid -- turning chaos into music. All sounds are generated in real time from oscillators and noise buffers with zero audio samples.
 
 ## Table of Contents
 
 - [Install](#install)
 - [Usage](#usage)
 - [How to Play](#how-to-play)
+- [VST3 Plugin](#vst3-plugin)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Contributing](#contributing)
@@ -38,6 +39,10 @@ The port can be changed with the `PORT` environment variable:
 PORT=3000 npm start
 ```
 
+## VST3 Plugin
+
+A native VST3 plugin source tree lives in [`plugin/`](plugin/) and is built with JUCE + CMake for Windows and Linux. See [`plugin/README.md`](plugin/README.md) for build instructions. The plugin runs a native physics engine, generates six synthesized drum voices, and quantizes collisions to either an internal BPM or the DAW transport.
+
 ## How to Play
 
 1. **Throw balls** -- click and drag to slingshot a ball; release velocity sets the launch speed
@@ -47,6 +52,7 @@ PORT=3000 npm start
 5. **Change sounds** -- pick from kick, snare, hi-hat, clap, tom, or rimshot for new zones
 6. **Randomize** -- one click generates a random arrangement of zones and balls for instant generative rhythms
 7. **Set the tempo** -- BPM slider (60--200) controls the quantization grid
+8. **Keep your setup** -- BPM, physics, sound, and mode settings persist across refreshes
 
 ## Features
 
@@ -56,6 +62,8 @@ PORT=3000 npm start
 - **Trigger zones**: place rectangular regions that fire a specific sound on ball contact
 - **Psychedelic visuals**: glowing radial-gradient balls, fading trail particles, expanding ripple rings on impact, slow global hue rotation, beat-synced background pulse
 - **Real-time controls**: BPM, gravity, bounce, friction, sound type, interaction mode
+- **Shared neon HUD interface** matching the Theremouse and LaserHarp creative-audio instruments
+- **Settings persistence**: BPM, physics sliders, selected sound, and mode restore after refresh
 - **Touch support**: works on mobile and tablet
 - **Randomize button**: instant generative drum patterns
 
