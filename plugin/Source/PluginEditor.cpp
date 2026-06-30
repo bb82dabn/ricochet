@@ -93,7 +93,7 @@ void RicochetAudioProcessorEditor::paint(juce::Graphics& g)
 
   for (const auto& ball : balls)
   {
-    g.setColour(hueForSound(juce::Range<int>(0, 5).clip(static_cast<int>(processor.parameters.getRawParameterValue("sound")->load() * 5.0f))));
+    g.setColour(hueForSound(juce::jlimit(0, 5, static_cast<int>(processor.parameters.getRawParameterValue("sound")->load()))));
     g.fillEllipse(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2.0f, ball.radius * 2.0f);
   }
 
