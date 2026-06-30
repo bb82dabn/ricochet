@@ -24,18 +24,38 @@ private:
   struct Ball
   {
     float x = 0, y = 0, vx = 0, vy = 0, radius = 18;
+    float mass = 324.0f;
+    float hue = 0.0f;
+    float wallCooldown = 0.0f;
+    float zoneCooldown = 0.0f;
+    int soundIndex = 0;
   };
 
   struct Zone
   {
     juce::Rectangle<float> bounds;
     int soundIndex = 0;
+    float hue = 0.0f;
+    float flash = 0.0f;
+  };
+
+  struct Ripple
+  {
+    float x = 0.0f, y = 0.0f, radius = 5.0f, maxRadius = 80.0f, alpha = 0.8f, hue = 0.0f, speed = 4.0f;
+  };
+
+  struct Trail
+  {
+    float x = 0.0f, y = 0.0f, vx = 0.0f, vy = 0.0f, life = 1.0f, hue = 0.0f, size = 3.0f;
   };
 
   void configureSlider(juce::Slider&, juce::Label&, const juce::String&);
   void configureCombo(juce::ComboBox&, const juce::StringArray&);
   void spawnBallsFromDrag();
   void stepPhysics(float dt);
+  void triggerCollision(Ball& ball, float x, float y, float speed);
+  void addRipple(float x, float y, float hue, float intensity);
+  void addTrail(const Ball& ball);
   void clearAll();
   void randomize();
 
@@ -49,6 +69,9 @@ private:
 
   std::vector<Ball> balls;
   std::vector<Zone> zones;
+  std::vector<Ripple> ripples;
+  std::vector<Trail> trails;
+  float hueShift = 0.0f;
 
   juce::Slider bpmSlider;
   juce::Slider gravitySlider;
