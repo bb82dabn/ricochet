@@ -1,0 +1,27 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+dist/
+build/
+.cache/
+*.log
+
+# JUCE / CMake plugin build outputs
+plugin/build/
+plugin/cmake-build-*/
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# GitPal
+.gp/

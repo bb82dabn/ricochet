@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Ricochet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- HUD Overlay -->
+  <div id="hud">
+    <div id="hud-header">
+      <h1 id="logo">RICOCHET</h1>
+      <div id="hud-stats" aria-live="polite">
+        <span id="ball-count">Balls: 0</span>
+        <span id="zone-count">Zones: 0</span>
+      </div>
+    </div>
+
+    <div id="hud-bottom">
+      <div class="control-group transport-panel">
+        <button type="button" id="btn-play" title="Play/Pause" aria-label="Play or pause clock">&#9654;</button>
+        <div class="slider-wrap tempo-wrap">
+          <label for="bpm-slider">Tempo</label>
+          <input id="bpm-slider" type="range" min="60" max="200" value="120" step="1">
+          <span id="bpm-display" class="slider-value">120 BPM</span>
+        </div>
+        <span id="beat-indicator" aria-label="Beat indicator"></span>
+      </div>
+
+      <div class="control-group">
+        <div class="slider-wrap">
+          <label for="gravity-slider">Gravity</label>
+          <input id="gravity-slider" type="range" min="0" max="100" value="50" step="1">
+          <span id="gravity-value" class="slider-value">50%</span>
+        </div>
+      </div>
+      <div class="control-group">
+        <div class="slider-wrap">
+          <label for="bounce-slider">Bounce</label>
+          <input id="bounce-slider" type="range" min="10" max="100" value="80" step="1">
+          <span id="bounce-value" class="slider-value">80%</span>
+        </div>
+      </div>
+      <div class="control-group">
+        <div class="slider-wrap">
+          <label for="friction-slider">Friction</label>
+          <input id="friction-slider" type="range" min="0" max="100" value="5" step="1">
+          <span id="friction-value" class="slider-value">5%</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="sound-select">Sound</label>
+        <select id="sound-select">
+          <option value="kick">Kick</option>
+          <option value="snare">Snare</option>
+          <option value="hihat">Hi-Hat</option>
+          <option value="clap">Clap</option>
+          <option value="tom">Tom</option>
+          <option value="rim">Rimshot</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="mode-select">Mode</label>
+        <select id="mode-select">
+          <option value="throw">Throw Ball</option>
+          <option value="zone">Place Zone</option>
+        </select>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="btn-randomize" class="btn-action">Randomize</button>
+        <button type="button" id="btn-clear" class="btn-action danger">Clear</button>
+      </div>
+
+      <span id="hint">Click &amp; drag to throw. Right-click to remove.</span>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
