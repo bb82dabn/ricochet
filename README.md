@@ -1,4 +1,4 @@
-# Ricochet
+# Ricochet — Physics-based drum machine and VST3 sequencer
 
 Throw a ball to start a beat. Collisions trigger synthesized drums on a sixteenth-note grid. Add a trigger zone or change gravity to reshape the rhythm.
 
