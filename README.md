@@ -1,8 +1,12 @@
-# ricochet
+# Ricochet
 
-Physics-based drum playground where bouncing balls make beats.
+Throw a ball to start a beat. Collisions trigger synthesized drums on a sixteenth-note grid. Add a trigger zone or change gravity to reshape the rhythm.
 
-Throw glowing balls around a dark canvas and watch them generate rhythms through a compact neon instrument HUD. Balls obey gravity, friction, and elastic collision physics. When they hit walls, each other, or user-placed trigger zones, they produce synthesized drum sounds quantized to a 16th-note grid -- turning chaos into music. All sounds are generated in real time from oscillators and noise buffers with zero audio samples.
+**[Play in your browser](https://bb82dabn.github.io/ricochet/)** · [Download VST3 for Windows or Linux](https://github.com/bb82dabn/ricochet/releases/latest) · [Build the plug-in](plugin/README.md)
+
+[![Drag and release to launch](docs/play-guide.svg)](https://bb82dabn.github.io/ricochet/)
+
+Other instruments by Brian Bouchard · [LaserHarp](https://github.com/bb82dabn/laserharp) · [Theremouse](https://github.com/bb82dabn/theremouse)
 
 ## Table of Contents
 
